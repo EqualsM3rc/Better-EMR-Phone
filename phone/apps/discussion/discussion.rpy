@@ -317,7 +317,7 @@ init python in phone.discussion:
     from store.phone.group_chat import group_chat
     from store.phone.character  import character
 
-init 1400 python in phone:
+init 998 python in phone:
     @renpy.partial(execute_default, id="__sort_register_messages")
     def __sort_register_messages():
         global data

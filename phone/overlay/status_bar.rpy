@@ -327,7 +327,7 @@ transform _phone_control_center:
 transform _phone_status_bar:
     ease 0.3 blur 0.0
 
-init 1400 python in phone.config:
+init 998 python in phone.config:
     overlay_screens.append("_phone_status_bar") 
 
 style _phone_status_bar_button is empty:

@@ -144,7 +144,7 @@ python early in phone.config:
 python early: # prevent "default"
     config.special_namespaces["store.phone.config"] = type(config.special_namespaces["store.config"])(phone.config, "phone.config")
 
-init 1500 python in phone:
+init 999 python in phone:
     @renpy_config.after_load_callbacks.append
     def __ensure_phone_data_entries():
         changed = False

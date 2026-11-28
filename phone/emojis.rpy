@@ -32,7 +32,7 @@ init -150 python in phone.emojis:
         for emoji in _tag_pattern.findall(s): s = _tag_pattern.sub(":" + emoji + ":", s, 1)
         return s
 
-init 1000 python hide in phone.emojis:
+init 997 python hide in phone.emojis:
     if config.auto_emojis:
         emoji_base_path = phone.asset("emojis")
 

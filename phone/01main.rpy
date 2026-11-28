@@ -145,7 +145,7 @@ init -100 python in phone:
 
 # a set() object
 # renamed it because why not
-default -999 phone._defaults_ran = phone._id_ran_on_start
+default -998 phone._defaults_ran = phone._id_ran_on_start
 
 default -100 phone._current_screen = None
 
@@ -199,11 +199,11 @@ screen _phone(xpos=0.5, xanchor=0.5, ypos=0.1, yanchor=0.1, horizontal=False):
         SetVariable("phone.system.at_list", []),
     )
 
-init 1500: 
-    # narrator is guarenteed to exist at init 1400
-    # see renpy/common/00definitions.rpy
-    define _phone_narrator = Character(kind=narrator, screen="phone_say", what_style="phone_say_dialogue")
-    define _backup_narrator = narrator
+init 999:
+    # If the game doesn't define `narrator`, Ren'Py only sets it to `_narrator` at init 1400
+    # (see renpy/common/00definitions.rpy), so fall back to the same object ourselves.
+    define _phone_narrator = Character(kind=getattr(store, "narrator", _narrator), screen="phone_say", what_style="phone_say_dialogue")
+    define _backup_narrator = getattr(store, "narrator", _narrator)
 
     python in phone:
         if store.PhoneMenu is not PhoneMenu: 
@@ -221,4 +221,4 @@ init 1500:
         renpy_config.layer_clipping[config.video_call_layer] = (0, 0, renpy_config.screen_width, renpy_config.screen_height)
 
 # previous name, when the function it's used in was undocumented
-default -1000 phone._id_ran_on_start = set()
+default -999 phone._id_ran_on_start = set()

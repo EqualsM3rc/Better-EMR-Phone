@@ -146,5 +146,5 @@ init -100 python in phone.click_effects:
         def visit(self):
             return list(set(d.child for d in self.displayables))
 
-init 1500 python in phone.config:    
+init 999 python in phone.config:    
     overlay_screens.append("_phone_click_effects")

@@ -15,7 +15,9 @@ This framework was originally intended for DDLC modding. If you are not making a
 # How to setup?
 
 - Download the latest release
-- Copy/Paste the `phone` folder, `01statements.rpy` and `phone_stuff.rpy` into your `game` folder.
-- (if you change the location of the `phone` folder, make sure to also change `phone.config.basedir`)
+- Copy/Paste the `00phone` folder into your `game` folder.
+- (if you change the location of the `00phone` folder, make sure to also change `phone.config.basedir`)
 - Launch your game and call either the label `phone_discussion_test` or `phone_call_test`.
 - It works? Perfect!
+
+The folder's name starts with a digit so that Ren'Py loads it before your own scripts, which need the `phone` statements it defines.

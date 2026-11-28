@@ -22,3 +22,12 @@ This framework was originally intended for DDLC modding. If you are not making a
 - It works? Perfect!
 
 The folder's name starts with a digit so that Ren'Py loads it before your own scripts, which need the `phone` statements it defines. You can rename it (keep a digit at the start), but it must stay directly inside `game`.
+
+# How to use it?
+
+The tutorial is inside the phone's folder, as comments you can read and copy from. Open these two files, in this order:
+
+1. **`00phone/definitions/01definitions.rpy`**: the phone's setup. It explains the phone characters and how to add your own, and it's where your own characters and chats go.
+2. **`00phone/definitions/02examples.rpy`**: commented examples of everything else: creating chats, texting, group chats, missed messages, phone calls, video calls, and letting the player use the phone. Each example says when to use it, and you can try them in game with `call phone_example_chat` and the others listed at the top of the file.
+
+Once you don't need the examples anymore, delete `02examples.rpy`, or its example chats will stay in the phone's messages app.

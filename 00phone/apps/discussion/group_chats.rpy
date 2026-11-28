@@ -63,7 +63,7 @@ init -100 python in phone.group_chat:
             phone.data[char]["group_chats"].remove(self.key)
         
         def number_of_messages_sent(self, char):
-            if char is not None: key = charcter(char).key
+            if char is not None: key = character(char).key
             else: key = char
 
             rv = 0

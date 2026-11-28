@@ -13,7 +13,7 @@ A list of all the changes throughout the versions, starting from 3.0.0.
 * Fixed ``SyntaxWarning: invalid escape sequence '\$'`` on Python 3.12+.
 * All init priorities are now within the -999 to 999 range, so lint no longer warns about them. The relative order of the phone's init blocks is unchanged.
 * Everything now lives in a single ``00phone`` folder. ``01statements.rpy`` is now ``00phone/01statements.rpy``, ``phone/01main.rpy`` is now ``00phone/02main.rpy`` and ``phone_stuff.rpy`` is now ``00phone/utils.rpy``.
-* A new config variable ``phone.config.phone_dir``. The phone's folder is detected automatically, so it can be renamed or moved.
+* A new config variable ``phone.config.phone_dir``. The phone's folder is detected automatically, so it can be renamed (it must stay directly inside ``game``).
 * Auto emojis are now also found when the game's files are packed into ``.rpa`` archives.
 * Removed the "ddu" example group chat.
 * New commented examples in ``00phone/definitions/02examples.rpy``, covering chats, group chats, every discussion statement, phone and video calls, and opening the phone for the player.

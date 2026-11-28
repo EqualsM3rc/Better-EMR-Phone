@@ -6,7 +6,7 @@ Configuration Variables
 **This namespace is considered *constant* and should not be modified outside of init time.**
 
 ``phone_dir = "00phone/"``
-    A path from the game folder to the phone's folder. It is detected automatically from where the phone's files are, so the folder can be renamed or moved without changing anything.
+    A path from the game folder to the phone's folder. It is detected automatically from where the phone's files are, so the folder can be renamed without changing anything. It must stay directly inside ``game`` (not in ``mod_assets`` or another subfolder), so that it loads before the scripts that use it.
 
 ``basedir = "00phone/assets/"``
     A path from the game folder to the directory where the assets are located. Defaults to ``phone_dir + "assets/"``.

@@ -9,6 +9,9 @@ A list of all the changes throughout the versions, starting from 3.0.0.
 -----
 
 * A new function ``phone.discussion.set_up_group_chat``.
+* Fixed a crash on game start (``'Init' object has no attribute 'varname'``) when an ``init phone register`` block defines a group chat with ``as``. The ``as`` variable is now also actually created, and dotted names work.
+* Fixed ``SyntaxWarning: invalid escape sequence '\$'`` on Python 3.12+.
+* All init priorities are now within the -999 to 999 range, so lint no longer warns about them. The relative order of the phone's init blocks is unchanged.
 
 3.2.2
 -----

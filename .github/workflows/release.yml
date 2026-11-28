@@ -1,0 +1,61 @@
+# Builds the drop-in zip and publishes it as a GitHub release.
+#
+# Push a version tag to release:   git tag v3.3.0 && git push origin v3.3.0
+# Or run it by hand from the Actions tab to just get the zip as an artifact.
+#
+# The zip contains only the `00phone` folder (with the LICENSE inside it),
+# ready to be extracted into a game's `game` folder.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        id: zip
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="$GITHUB_REF_NAME"
+          else
+            version="dev-${GITHUB_SHA::7}"
+          fi
+          name="Better-EMR-Phone-${version}"
+
+          mkdir -p "dist/${name}"
+          cp -r 00phone "dist/${name}/"
+          cp LICENSE "dist/${name}/00phone/LICENSE"
+          find "dist/${name}" \( -name "*.rpyc" -o -name "*.rpymc" -o -name "__pycache__" \) -prune -exec rm -rf {} +
+
+          (cd "dist/${name}" && zip -qr "../${name}.zip" 00phone)
+
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+          echo "path=dist/${name}.zip" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.zip.outputs.name }}
+          path: ${{ steps.zip.outputs.path }}
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${{ steps.zip.outputs.path }}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${{ steps.zip.outputs.path }}" \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Extract the zip into your game's \`game\` folder. See docs/changelog.rst for what changed."
+          fi

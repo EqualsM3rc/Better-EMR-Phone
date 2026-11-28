@@ -88,7 +88,12 @@ python early in phone._lint:
     def audio(a, log=True):
         a = eval(a, log)
         if a is not cant_evaluate:
-            if not renpy.loader.loadable(a):
+            # Drop partial playback specifiers like "<from 1.0 to 5.0>" before checking the file.
+            fn = a
+            if isinstance(a, (str, type(u""))):
+                import re
+                fn = re.sub(r"^<.*?>", "", a)
+            if not renpy.loader.loadable(fn):
                 error("audio '{}' isn't loadable.".format(a))      
 
 python early in phone:

@@ -6,7 +6,10 @@ A list of all changes that may require you to modify some of your code.
 3.3.0
 -----
 
-* None
+* The phone moved into a single ``00phone`` folder. When updating, delete the old ``phone`` folder, ``01statements.rpy`` and ``phone_stuff.rpy`` **along with their** ``.rpyc`` **files** (Ren'Py still loads a ``.rpyc`` whose ``.rpy`` is gone), then copy in the new ``00phone`` folder.
+* ``phone.config.basedir`` now defaults to ``"00phone/assets/"``. Paths written by hand as ``"phone/assets/..."`` need updating; use ``phone.asset(...)`` instead.
+* The "ddu" example group chat, its ``thanks_for_using_my_framework`` variable and the ``phone_discussion_test`` label have been removed.
+* The phone's init blocks that used priorities 1000, 1400 and 1500 now use 997, 998 and 999. Code that relied on running between them, or after them at a priority below 1000, may need to adjust.
 
 3.2.2
 -----

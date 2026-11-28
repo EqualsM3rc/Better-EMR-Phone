@@ -30,4 +30,4 @@ The tutorial is inside the phone's folder, as comments you can read and copy fro
 1. **`00phone/definitions/01definitions.rpy`**: the phone's setup. It explains the phone characters and how to add your own, and it's where your own characters and chats go.
 2. **`00phone/definitions/02examples.rpy`**: commented examples of everything else: creating chats, texting, group chats, missed messages, phone calls, video calls, and letting the player use the phone. Each example says when to use it, and you can try them in game with `call phone_example_chat` and the others listed at the top of the file.
 
-Once you don't need the examples anymore, delete `02examples.rpy`, or its example chats will stay in the phone's messages app.
+Once you don't need the examples anymore, delete both `02examples.rpy` and `02examples.rpyc`, or the example chats will stay in the phone's messages app.

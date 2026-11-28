@@ -23,8 +23,9 @@
 #   call phone_example_video_call
 #   call phone_example_browse
 #
-# When you don't need the examples anymore, delete this file. Until then, the
-# example chats will show up in the phone's messages app.
+# When you don't need the examples anymore, delete this file AND the
+# 02examples.rpyc file next to it. Until then, the example chats will show up
+# in the phone's messages app.
 
 
 ################################################################################

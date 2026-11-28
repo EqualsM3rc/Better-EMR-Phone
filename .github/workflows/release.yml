@@ -20,7 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build zip
         id: zip
@@ -42,7 +42,7 @@ jobs:
           echo "name=${name}" >> "$GITHUB_OUTPUT"
           echo "path=dist/${name}.zip" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.zip.outputs.name }}
           path: ${{ steps.zip.outputs.path }}

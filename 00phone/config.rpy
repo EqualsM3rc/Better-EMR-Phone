@@ -2,8 +2,36 @@ python early in phone.config:
     from renpy.store import store, config as renpy_config, Dissolve, _warper, _, phone, Transform
     _constant = True
 
+    def _find_phone_dir():
+        """
+        Returns the phone folder's path relative to the game directory (e.g. "00phone/"),
+        worked out from this file's location so the folder can be renamed or moved.
+        """
+        import sys, os
+
+        marker = "assets/status_bar_battery_full.png"
+
+        filename = sys._getframe(1).f_code.co_filename
+        rv = os.path.relpath(os.path.join(renpy_config.basedir, os.path.dirname(filename)), renpy_config.gamedir)
+        rv = rv.replace("\\", "/").strip("/") + "/"
+        if rv == "./": rv = ""
+
+        if renpy.loadable(rv + marker):
+            return rv
+
+        # A .rpyc keeps the path it was compiled at, so after the folder is renamed
+        # the path above can be stale. Look for one of the phone's own assets instead.
+        for fn in renpy.list_files():
+            if fn.endswith("/" + marker) or fn == marker:
+                return fn[:-len(marker)]
+
+        raise Exception("Better EMR Phone: couldn't find the phone folder (looked for '{}').".format(marker))
+
+    # The phone folder, relative to the game directory. Detected automatically.
+    phone_dir = _find_phone_dir()
+
     # Where the assets are located.
-    basedir = "phone/assets/"
+    basedir = phone_dir + "assets/"
 
     # A list of screen names. Those screens are shown above the phone screens (but still inside the phone).
     overlay_screens = [ ]

@@ -5,8 +5,11 @@ Configuration Variables
 
 **This namespace is considered *constant* and should not be modified outside of init time.**
 
-``basedir = "phone/assets/"``
-    A path from the game folder to the directory where the assets are located.
+``phone_dir = "00phone/"``
+    A path from the game folder to the phone's folder. It is detected automatically from where the phone's files are, so the folder can be renamed or moved without changing anything.
+
+``basedir = "00phone/assets/"``
+    A path from the game folder to the directory where the assets are located. Defaults to ``phone_dir + "assets/"``.
 
 ``overlay_screens = [...]``
     A list of screen names shown above the phone screens (but still inside the phone). As the framework uses it internally, creators should ``append`` their screen name to the list rather than replacing it entirely.

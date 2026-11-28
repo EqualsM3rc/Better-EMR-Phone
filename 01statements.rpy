@@ -875,7 +875,7 @@ python early in phone:
                 elif ll.keyword("menu"):
                     statement = _parse_phone_menu(ll)
                 
-                elif ll.match("\$"):
+                elif ll.match(r"\$"):
                     statement = _parse_phone_one_line_python(ll)
                 
                 elif ll.keyword("python"):
@@ -913,8 +913,8 @@ python early in phone:
                 
                 elif ll.keyword("if"):
                     statement = _parse_phone_if(ll, True)
-                
-                elif ll.match("\$"):
+
+                elif ll.match(r"\$"):
                     statement = _parse_phone_one_line_python(ll)
                 
                 elif ll.keyword("python"):
@@ -1106,17 +1106,32 @@ python early in phone:
             self.transient = transient
             self.default_statement = default_statement
 
+        def _get_default_node(self):
+            # .rpyc files compiled before the parser fix still hold the Init wrapper.
+            d = self.default_statement
+            if isinstance(d, renpy.ast.Init):
+                d = d.block[0]
+            return d
+
         def execute(self):
-            if self.default_statement is not None:
-                self.default_statement.execute()
+            d = self._get_default_node()
+            if d is not None:
+                # Default.execute() points the context at its own (empty) `next`,
+                # which would end the surrounding init block early. Restore it.
+                context = renpy.game.context()
+                next_node = context.next_node
+                d.execute()
+                context.next_node = next_node
             execute_default(self._execute, ("phone define gc", self.gc if self.gc is not None else str(self.key)))
-        
+
         def _execute(self):
             gc = None
 
             globals = store.__dict__
-            if self.default_statement is not None:
-                gc = getattr(store, self.default_statement.varname)
+            d = self._get_default_node()
+            if d is not None:
+                # `as` accepts a dotted name, so read it from the statement's own store.
+                gc = renpy.python.store_dicts[d.store][d.varname]
             else:
                 if self.name is not None:
                     gc = group_chat.GroupChat(self.name, eval(self.icon, globals), eval(self.key, globals), transient=self.transient)
@@ -1234,6 +1249,11 @@ python early in phone:
                 lexer.advance()
 
                 default_statement = renpy.parser.default_statement(lexer, (filename, linenumber))
+
+                # Given an explicit priority, the parser wraps the Default node in an
+                # Init node, which has no `varname` and doesn't run the default itself.
+                if isinstance(default_statement, renpy.ast.Init):
+                    default_statement = default_statement.block[0]
 
         statements = _get_phone_statements(ll, False)
         

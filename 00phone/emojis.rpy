@@ -34,24 +34,25 @@ init -150 python in phone.emojis:
 
 init 997 python hide in phone.emojis:
     if config.auto_emojis:
-        emoji_base_path = phone.asset("emojis")
+        emoji_base_path = phone.asset("emojis") + "/"
 
-        try:
-            for emoji in os.listdir(phone.path_join(renpy_config.basedir, "game", emoji_base_path)):
-                path = phone.path_join(emoji_base_path, emoji)
+        # renpy.list_files() also sees files inside .rpa archives, unlike os.listdir().
+        for path in renpy.list_files():
+            if not path.startswith(emoji_base_path):
+                continue
 
-                if os.path.isdir(phone.path_join(renpy_config.basedir, path)):
-                    continue
+            emoji = path[len(emoji_base_path):]
 
-                name, extension = os.path.splitext(emoji)
-                
-                if extension.lower() not in renpy_config.image_extensions:
-                    continue
+            # Only files directly in the emojis folder.
+            if "/" in emoji:
+                continue
 
-                add(name, path)
+            name, extension = os.path.splitext(emoji)
 
-        except OSError:
-            pass
+            if extension.lower() not in renpy_config.image_extensions:
+                continue
+
+            add(name, path)
 
 # prevent `default`
 python early in phone.emojis:

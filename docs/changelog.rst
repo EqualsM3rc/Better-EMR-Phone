@@ -19,6 +19,7 @@ A list of all the changes throughout the versions, starting from 3.0.0.
 * New commented examples in ``00phone/definitions/02examples.rpy``, covering chats, group chats, every discussion statement, phone and video calls, and opening the phone for the player.
 * ``01definitions.rpy`` now defines phone call speakers for all five characters (``phone_s``, ``phone_mc``, ``phone_y``, ``phone_m``, ``phone_n``) and explains how to add your own characters.
 * Lint no longer reports audio using partial playback (``"<from 1.0 to 5.0>file.ogg"``) as not loadable.
+* Fixed ``GroupChat.number_of_messages_sent`` crashing when given a character.
 * Releases now come with a zip that only contains the ``00phone`` folder.
 
 3.2.2

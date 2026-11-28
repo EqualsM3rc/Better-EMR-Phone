@@ -1,21 +1,30 @@
 ################################################################################
+## Phone setup
+################################################################################
+#
+# Everything in this file is SETUP: it happens on its own when the game starts.
+# This is where your phone characters and chats go.
+#
+# To learn how to use the phone in your story, see 02examples.rpy.
+
+
+################################################################################
 ## Phone characters
 ################################################################################
 #
-# Everyone who owns a phone, texts, or calls needs a *phone character*:
+# Everyone who has a phone, texts, or calls needs a phone character:
 #
 #   phone.character.Character(name, icon, key, cps, color)
 #
 #   name   The name shown in chats, contacts and calls.
-#   icon   Their profile picture (any displayable).
-#   key    A short unique id. You use it everywhere else to refer to this
-#          character: "s" in `"s" "hi!"`, `phone call "s"`, `add "s"`...
+#   icon   Their profile picture, from the 00phone/assets folder.
+#   key    A short id, different for every character. You use it everywhere
+#          else to say who is texting or calling: "s" is Sayori, "mc" is MC...
 #   cps    How fast they type, in characters per second. Before each of their
-#          messages, "typing..." shows for (length of message / cps) seconds.
-#   color  The color of their text bubbles.
+#          messages, "typing..." shows for (length of the message / cps) seconds.
+#   color  The color of their messages.
 #
-# /!\ Phone characters MUST use `default`, not `define`. They hold save data
-# (their chats, call history, apps), so they need to be saved with the game.
+# Always use `default` for these, not `define`.
 
 default pc_sayori  = phone.character.Character("Sayori",  phone.asset("sayori_icon.png"),  "s",  21, "#22Abf8")
 default pc_mc      = phone.character.Character("MC",      phone.asset("mc_icon.png"),      "mc", 35, "#484848")
@@ -23,8 +32,8 @@ default pc_yuri    = phone.character.Character("Yuri",    phone.asset("yuri_icon
 default pc_monika  = phone.character.Character("Monika",  phone.asset("monika_icon.png"),  "m",  40, "#0a0")
 default pc_natsuki = phone.character.Character("Natsuki", phone.asset("natsuki_icon.png"), "n",  45, "#fbb")
 
-# Whose phone the player is looking at. Messages from this character show up
-# on the right side of chats, and the messages app lists their chats.
+# The player is looking at MC's phone: MC's messages show on the right side of
+# chats, and the messages app lists MC's chats.
 default pov_key = "mc"
 
 
@@ -32,9 +41,8 @@ default pov_key = "mc"
 ## Phone call speakers
 ################################################################################
 #
-# During a `phone call`, lines are said by a regular Ren'Py Character that uses
-# the phone's say screen and styles. Each character who talks on a call needs
-# one (only the name and these three properties matter):
+# During a phone call, characters talk with these instead of their usual
+# characters. Every phone character needs one.
 
 define phone_s  = Character("Sayori",  screen="phone_say", who_style="phone_say_label", what_style="phone_say_dialogue")
 define phone_mc = Character("MC",      screen="phone_say", who_style="phone_say_label", what_style="phone_say_dialogue")
@@ -42,15 +50,13 @@ define phone_y  = Character("Yuri",    screen="phone_say", who_style="phone_say_
 define phone_m  = Character("Monika",  screen="phone_say", who_style="phone_say_label", what_style="phone_say_dialogue")
 define phone_n  = Character("Natsuki", screen="phone_say", who_style="phone_say_label", what_style="phone_say_dialogue")
 
-# Plain narration ("...") during a call is handled for you.
-
 
 ################################################################################
 ## Apps and calendar
 ################################################################################
 #
-# The "all characters" functions run when the game starts, so they also cover
-# any phone character you add with `default` (see below).
+# Every phone character gets these apps automatically. The calendar app shows
+# June 2023. You don't need to change anything here.
 
 init 100 python in phone.application:
     add_app_to_all_characters(message_app)
@@ -65,25 +71,30 @@ init 100 python in phone.calendar:
 ## Adding a new character
 ################################################################################
 #
-# 1. Put their icon somewhere in your game folder, e.g. "mod_assets/phone/rose_icon.png".
-#    It's scaled down to fit, not cropped, so make it square and already shaped
-#    the way you want (the Doki icons are round PNGs with a transparent background).
+# Example: adding a character called Rose.
 #
-# 2. Create the phone character with a new, unique key ("rose" here):
+# 1. Put her icon in the phone's assets folder:  game/00phone/assets/rose_icon.png
+#    The phone only shrinks the icon, it doesn't cut it, so use a square image
+#    that's already round with a transparent background, like the Doki icons.
 #
-#        default pc_rose = phone.character.Character("Rose", "mod_assets/phone/rose_icon.png", "rose", 30, "#e06666")
+# 2. Add her phone character under the other phone characters above
+#    (copy the line without the "#"):
 #
-#    `phone.asset("...")` is only a shortcut for files inside the phone's own
-#    assets folder, so give your own files their normal path instead.
+#        default pc_rose = phone.character.Character("Rose", phone.asset("rose_icon.png"), "rose", 30, "#e06666")
 #
-# 3. If they'll talk on phone calls, give them a speaker too:
+#    "rose" is her key.
+#
+# 3. Add her call speaker under the other call speakers above
+#    (copy the line without the "#"):
 #
 #        define phone_rose = Character("Rose", screen="phone_say", who_style="phone_say_label", what_style="phone_say_dialogue")
 #
-# 4. That's it. Use "rose" wherever a character key is expected: in chats
-#    (`"rose" "hello!"`), in group chats (`add "rose"`), and for calls
-#    (`phone call "rose"`, then `phone_rose "Hi!"`).
+# Rose can now be added to chats, text, and call. See 02examples.rpy for how.
+
+
+################################################################################
+## Chats
+################################################################################
 #
-# To see the game from their phone instead of MC's: $ pov_key = "rose"
-#
-# See 02examples.rpy for chats, group chats and calls.
+# Add your own chats below this line. PART 1 of 02examples.rpy shows how.
+

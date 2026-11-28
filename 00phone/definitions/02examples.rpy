@@ -2,94 +2,124 @@
 ## Better EMR Phone examples
 ################################################################################
 #
-# Everything in this file is an example. Delete it once you don't need it
-# anymore: the chats it creates show up in the phone's messages app as soon
-# as the game starts.
+# This file shows how to use the phone, with examples you can copy.
+# It has two parts:
 #
-# Try them from your script with:
+#   PART 1 - SETUP
+#       Things that exist from the very start of the game, like chats.
+#       They go OUTSIDE of any label, and happen on their own.
+#       Put your own in 01definitions.rpy.
 #
-#   call phone_example_chat         a one-on-one text chat
-#   call phone_example_group_chat   a group chat
-#   call phone_example_call         a phone call
-#   call phone_example_video_call   a video call
-#   call phone_example_browse       let the player use the phone freely
+#   PART 2 - STORY
+#       Things that happen at a specific moment of your story, like getting
+#       a text or a call. They go INSIDE your labels, at the moment you want
+#       them to happen.
+#
+# To see an example in your game, add one of these lines to your script:
+#
+#   call phone_example_chat
+#   call phone_example_group_chat
+#   call phone_example_call
+#   call phone_example_video_call
+#   call phone_example_browse
+#
+# When you don't need the examples anymore, delete this file. Until then, the
+# example chats will show up in the phone's messages app.
 
 
 ################################################################################
-## Creating chats
+## PART 1 - SETUP
 ################################################################################
+
+## Creating a chat #############################################################
 #
-# Every conversation is a *group chat*, even one between two people. A chat
-# has a name, an icon, a unique key, and its members (phone character keys).
-# There are two ways to create one.
+# Characters can only text each other inside a chat. Every conversation needs
+# its own chat, even one between just two people.
+#
+# A chat between MC and Sayori:
 
-# 1. With `default` (/!\ not `define`, chats hold save data).
-default example_sayori_chat = phone.group_chat.GroupChat("Sayori", phone.asset("sayori_icon.png"), "example_sayori").add_character("mc").add_character("s")
+init phone register:
+    define "Sayori":                            # The chat's name, shown at the top of the phone.
+        key "example_sayori"                    # The chat's id. Your story uses it to open the chat.
+        icon phone.asset("sayori_icon.png")     # The chat's picture.
+        add "mc" add "s"                        # Who is in the chat: their phone character keys.
 
-# 2. With `init phone register`. It can also fill in the chat's history, so
-#    old messages are already there the first time the player opens it.
+# A group chat with the whole club.
+#
+# The messages under the `define` block are already in the chat when the game
+# starts, as if they had been sent before the story begins.
+
 init phone register:
     define "Literature Club":
         key "example_club"
         icon phone.asset("default_icon.png")
         add "mc" add "s" add "m" add "y" add "n"
-        # Optional extras:
-        #   as example_club_chat   also store the chat in this variable
-        #   transient              wipe the chat after every discussion
 
     time year 2023 month 6 day 4 hour 21 minute 3
     "m" "Reminder: club meeting tomorrow, everyone!"
     "n" "We KNOW, Monika."
     "y" "Thank you for the reminder."
 
+
+## A variable for the examples #################################################
+#
+# A normal Ren'Py variable. The examples below use it to remember what the
+# player picked.
+
 default example_going_to_sayoris = False
 
 
 ################################################################################
-## A one-on-one chat
+## PART 2 - STORY
 ################################################################################
+
+## Texting #####################################################################
+#
+# Use this when a character texts MC during the story.
 
 label phone_example_chat:
     "My phone buzzes."
 
-    # `phone discussion` opens the phone on a chat, given by its key (or variable).
+    # Shows the phone, opened on a chat. Use the chat's key from PART 1.
     phone discussion "example_sayori":
-        # `time` adds a date divider. Any part you leave out is taken from the
-        # chat's last date. `time auto True` uses the phone's current date.
+
+        # Adds a date line in the chat.
         time year 2023 month 6 day 5 hour 7 minute 45
 
-        # A message: a character key, then the text. "typing..." shows first
-        # (based on their cps), then the game waits for a click.
+        # A message: who sends it (their key), then the text.
+        # The phone shows "typing...", then the message, then waits for a click.
         "s" "Gooood morning!!"
         "s" "Are you awake yet?"
 
-        # `delay` changes what happens after a message:
-        #   (no delay)   wait for a click
-        #   delay 0.8    wait 0.8 seconds, then keep going on its own
-        #   delay -1     don't wait at all
-        "s" "{i}Helloooo?{/i}" delay 0.8
-        "s" "{emoji=sob}{emoji=sob}" delay 0.8
+        # With `delay`, the game doesn't wait for a click. It waits this many
+        # seconds and then continues on its own.
+        "s" "{i}Helloooo?{/i}" delay 1.0
+        "s" "{emoji=sob}{emoji=sob}" delay 1.0
 
-        # `type` shows "typing..." without sending anything. `value` is a number
-        # of seconds, or a text (it then lasts as long as typing that text would).
-        type "mc" value 1.5 delay -1
+        # Shows "typing..." for this many seconds, without sending a message.
+        # `delay 0` goes straight to the next line.
+        type "mc" value 1.5 delay 0
+
+        # Messages from MC show on the right side.
         "mc" "I'm up, I'm up."
 
-        # Text tags work. Emojis use {emoji=name}, where name is a file from
-        # 00phone/assets/emojis/ without its extension.
+        # Text tags like {b} and {i} work as usual.
+        # For an emoji, write {emoji=NAME}, where NAME is the name of a file in
+        # game/00phone/assets/emojis, without the ".png".
         "s" "Yay! {emoji=wave} I'm making {b}pancakes{/b} {emoji=hearteyes}"
 
-        # `image` sends a picture: an image name or any displayable.
-        # `time` is how long it takes to send.
-        image "s" "bg sayori_bedroom" time 1.5
+        # Sends a picture. Use the name of an image from your game.
+        image "s" "bg sayori_bedroom"
         "s" "Wanna come over before school?"
 
-        # `menu` lets the player choose MC's reply. Each choice runs its block.
+        # Lets the player choose what MC answers. Under each choice, write what
+        # happens if the player picks it.
         menu:
             "Sure, on my way!":
                 "mc" "Sure, on my way!"
                 "s" "{emoji=heart}"
-                # `$` (and `python:`) run Python, like anywhere else.
+                # Lines starting with $ work like anywhere else in Ren'Py.
+                # Here, it remembers the choice for later.
                 $ example_going_to_sayoris = True
 
             "Can't, see you at school.":
@@ -97,57 +127,59 @@ label phone_example_chat:
                 "s" "Booo {emoji=thumbsdown}"
                 $ example_going_to_sayoris = False
 
-    # The phone stays on screen between discussion blocks, so the story can
-    # carry on around it.
+    # The phone stays on screen, so the story can go on around it.
     "Classic Sayori."
 
-    # `phone discussion` without a chat continues the current one.
+    # To add more messages to the chat that's already open, write
+    # `phone discussion:` without a key.
     phone discussion:
-        # `if` / `elif` / `else` work inside discussions too.
+
+        # `if` and `else` work like anywhere else in Ren'Py.
         if example_going_to_sayoris:
             "s" "Don't take too long, they'll get cold!"
         else:
             "s" "Save me a seat at lunch then!"
 
-    # Closes the phone.
+    # Hides the phone. Always finish with this.
     phone end discussion
 
     return
 
 
-################################################################################
-## A group chat
-################################################################################
+## Group chats and missed messages #############################################
+#
+# Group chats work exactly like texting above. This example also shows a few
+# more things you can put in a chat.
 
 label phone_example_group_chat:
-    # `phone register` adds messages without showing anything, like messages
-    # that came in while the player was busy. They're there when the chat opens.
+    # Use `phone register` for messages sent while MC isn't looking at the phone.
+    # They're added to the chat without showing the phone. MC will see them the
+    # next time the chat is opened.
     phone register "example_club":
-        time auto True
+        time year 2023 month 6 day 5 hour 7 minute 50
         "n" "Did anyone else finish their poem?"
         "s" "Nope! {emoji=laugh}"
 
     "Huh, the club chat is busy."
 
     phone discussion "example_club":
-        # `pause` waits for a click, giving the player time to read.
+        # Waits for a click, so the player has time to read the missed messages.
         pause
 
         "m" "Ahaha, there's still time."
 
-        # `label` adds a line of info text in the middle of the chat.
+        # Adds a small line of text in the middle of the chat.
         label "Monika pinned a message"
 
-        # `audio` sends a voice message the player can play.
-        audio "n" "<to 8.0>bgm/2.ogg" time 2.0
+        # Sends a voice message that the player can play.
+        # Use the path to an audio file from your game.
+        audio "n" "<to 8.0>bgm/2.ogg"
         "n" "That's what Sayori sounds like every morning, by the way."
         "s" "HEY"
 
-        # Add `if <condition>` to a choice to only offer it sometimes.
-        # `delay` (first line of the menu) is the pause before the choices show.
+        # Add `if` after a choice to only show it when something is true.
+        # This one only shows if the player went to Sayori's in the first example.
         menu:
-            delay 0.5
-
             "Sayori made me pancakes this morning." if example_going_to_sayoris:
                 "mc" "Sayori made me pancakes this morning."
                 "n" "...I'm coming next time."
@@ -161,48 +193,62 @@ label phone_example_group_chat:
     return
 
 
-################################################################################
-## Phone calls
-################################################################################
+## Phone calls #################################################################
+#
+# Use this when a character calls MC.
 
 label phone_example_call:
-    # `phone call` takes the key of who's calling. Lines are said by the call
-    # speakers from 01definitions.rpy.
+    # Starts a call. Use the key of the character who's calling.
     phone call "s"
+
+    # During the call, characters talk with their call speakers from
+    # 01definitions.rpy (phone_s, phone_mc...).
     phone_s "Ohayouuu!!!!!!!!!!!!!!!!"
     phone_mc "Hey!"
+
+    # Narration works as usual.
     "Why is she always this energetic?"
+
+    # Ends the call. It's saved in the call history app.
     phone end call
 
-    # The call is now in both characters' call history.
-    # (`phone call "s" nosave` leaves it out.)
     "..."
 
     return
 
+
+## Video calls #################################################################
+#
+# Use this for a call where MC can see the other character.
+
 label phone_example_video_call:
-    # Show what the camera sees on the video call layer before calling.
-    # It's cleared when the call ends.
+    # Before the call, show what the camera sees. Use `show` with
+    # `onlayer phone_video_call`, the background first.
     show bg sayori_bedroom onlayer phone_video_call
     show sayori 1a onlayer phone_video_call
 
+    # Add `video` to start a video call.
     phone call "s" video
+
     phone_s "Look, I cleaned my room!"
     phone_mc "...Did you, though?"
+
+    # Ends the call and hides the video.
     phone end call
 
     return
 
 
-################################################################################
-## Letting the player use the phone
-################################################################################
+## Letting the player use the phone ############################################
+#
+# Use this when the player should look through the phone on their own: read
+# chats, check the call history, open the calendar...
 
 label phone_example_browse:
     "I take out my phone."
 
-    # Opens the home screen. The player can open apps, read chats and check
-    # the call history, then closes the phone to continue.
+    # Shows the phone's home screen. The story continues when the player
+    # clicks outside of the phone.
     $ phone.call_screen("phone")
 
     "I put it away."

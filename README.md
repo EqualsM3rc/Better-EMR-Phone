@@ -17,8 +17,8 @@ This framework was originally intended for DDLC modding. If you are not making a
 # How to setup?
 
 - Download the latest release
-- Copy/Paste the `00phone` folder into your `game` folder.
+- Copy/Paste the `00phone` folder into your `game` folder, **NOT** into `mod_assets`. You should end up with `game/00phone/`.
 - Launch your game and call one of the example labels from `00phone/definitions/02examples.rpy`, like `phone_example_chat`.
 - It works? Perfect!
 
-The folder's name starts with a digit so that Ren'Py loads it before your own scripts, which need the `phone` statements it defines. You can rename or move it (keep a leading digit); the phone finds its own files.
+The folder's name starts with a digit so that Ren'Py loads it before your own scripts, which need the `phone` statements it defines. You can rename it (keep a digit at the start), but it must stay directly inside `game`.
